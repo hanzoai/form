@@ -57,6 +57,17 @@ response; subscribe = derived(form, address); import = derived(form, external).
   and a list's consent is asked by the host's double opt-in (Deps.Confirm); under
   `verified` it is just an answer. Events carry `person_id` for verified
   respondents only, never an address; the filing drops the answer that named it.
+- Intake (`sinks.crm.intake`): the host files each completed response on arrival as
+  a person plus an opportunity, keyed by `Filing.Ref` (`form:<response id>`), so a
+  retry files once. `Filing.Phone` and `Filing.Consent` come from the fields
+  `sinks.crm.phone` (a phone field) and `sinks.crm.consent` (a yes_no field) name;
+  consent is the question and the answer as given (Yes or No), nil when unanswered,
+  never filled in. It needs `settings.identity: claimed` and an email field or a
+  phone mapping; the platform's default sinks may not set it.
+- Origins (`settings.origins`, at most 20 `scheme://host[:port]`, stored lowercase):
+  listed, a public submission whose `Client.Origin` is missing or not on the list is
+  refused 403 after the form resolves, before anything is stored. Empty list: any
+  origin. A browser's word only; the public GET is not restricted.
 - Every submission is its own response under its token, subscribe forms too, so
   a squatter's claim never hides a later real submission. A completed response
   is final; `completed:false` saves part way under the token.

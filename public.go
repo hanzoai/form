@@ -236,6 +236,16 @@ func (s *service) publicForm(ctx context.Context, in *PublicRef) (*PublicForm, e
 	return out, nil
 }
 
+// answers reports whether the form answers a submission from origin: always when
+// it lists none, else only when the origin the request carried is listed.
+func answers(f Form, origin string) bool {
+	if len(f.Settings.Origins) == 0 {
+		return true
+	}
+	n, ok := originOf(origin)
+	return ok && slices.Contains(f.Settings.Origins, n)
+}
+
 // allowed spends one of the address's submissions; a caller with no address is
 // inside the cluster.
 func (s *service) allowed(ctx context.Context, name, ip string, st Settings) bool {
@@ -265,7 +275,9 @@ func (s *service) allowed(ctx context.Context, name, ip string, st Settings) boo
 //
 // 429 past the platform's rate for one address, 413 past its body bound, 400
 // for a body that does not decode, a field no person fills, or any problem with
-// the answers (every one named), 404 for a form that is not published.
+// the answers (every one named), 403 when the form lists the origins it answers
+// (settings.origins) and the request's Origin is missing or not among them, 404
+// for a form that is not published.
 //
 // Example: {"token":"r_9f1c2a7b","answers":[{"field":"rating","number":5},{"field":"comment","text":"Loved it"}],"hidden":{"video":"7mVTEAHHjPc"},"landed_at":"2026-11-02T08:34:10Z","visitor":"v_k3j2h1","path":"/beta"}
 func (s *service) submit(ctx context.Context, in *Submission) (*Receipt, error) {
@@ -291,6 +303,9 @@ func (s *service) submit(ctx context.Context, in *Submission) (*Receipt, error) 
 	org, f, err := s.resolve(ctx, in.ID)
 	if err != nil {
 		return nil, err
+	}
+	if !answers(*f, c.Origin) {
+		return nil, zip.Errorf(http.StatusForbidden, "form: this form does not answer submissions from this origin")
 	}
 
 	answers, problems := checkAnswers(*f, in.Answers, st)

@@ -184,6 +184,13 @@ type Options struct {
 	// address is an answer and nothing more. A signed-in respondent is verified
 	// under either.
 	Identity string `json:"identity"`
+	// Origins are the web origins (scheme://host[:port]) the form's public
+	// endpoint answers a submission from, at most 20. Empty, any origin is
+	// answered. Listed, a submission whose Origin header is missing or not on the
+	// list is refused with 403. Origin is a browser's word: it keeps other sites'
+	// pages from filing here, and does not bind a script that writes its own
+	// headers.
+	Origins []string `json:"origins,omitempty"`
 }
 
 // Sinks are where a completed response goes, beside the form's own responses.
@@ -214,6 +221,16 @@ type CRM struct {
 	// List is the CRM list the person joins, by name (a subscribe form's
 	// mailing list). Empty joins none.
 	List string `json:"list,omitempty"`
+	// Phone is the ref of the phone field whose answer is the person's phone.
+	Phone string `json:"phone,omitempty"`
+	// Consent is the ref of the yes_no field that is the respondent's consent to
+	// be contacted. Its answer reaches the CRM exactly as given; unanswered, the
+	// CRM is told nothing.
+	Consent string `json:"consent,omitempty"`
+	// Intake files each completed response on arrival as a person plus an
+	// opportunity, instead of only on an existing person's timeline. It needs a
+	// claimed identity and an address or phone to know the person by.
+	Intake bool `json:"intake,omitempty"`
 }
 
 // Forward is the address every completed response is mailed to.
