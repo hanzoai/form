@@ -188,7 +188,16 @@ func (s *service) filing(f Form, r Response) Filing {
 		}
 		qa = append(qa, QA{Question: fd.Title, Answer: said(fd, a)})
 	}
+	var consent *QA
+	if fd, ok := fieldOf(f, c.Consent); ok && c.Consent != "" {
+		for _, a := range r.Answers {
+			if a.Field == fd.Ref {
+				consent = &QA{Question: fd.Title, Answer: said(fd, a)}
+			}
+		}
+	}
 	return Filing{
+		Phone: textOf(f, r.Answers, c.Phone), Consent: consent, Intake: c.Intake,
 		Ref: "form:" + r.ID, Form: f.ID, Public: f.PublicID, Title: f.Title, Kind: f.Kind,
 		PersonID: r.Respondent.PersonID, Email: email, Verified: r.Respondent.Verified,
 		Name: textOf(f, r.Answers, c.Name), Company: textOf(f, r.Answers, c.Company), List: c.List,

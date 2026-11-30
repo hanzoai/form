@@ -13,6 +13,7 @@ import (
 	"mime"
 	"net/http"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -236,13 +237,13 @@ func (s *service) publicForm(ctx context.Context, in *PublicRef) (*PublicForm, e
 	return out, nil
 }
 
-// answers reports whether the form answers a submission from origin: always when
-// it lists none, else only when the origin the request carried is listed.
-func answers(f Form, origin string) bool {
+// servesOrigin reports whether the form answers a submission from the origin the
+// request carried: always when it lists none, else only when that origin is listed.
+func servesOrigin(f Form, got string) bool {
 	if len(f.Settings.Origins) == 0 {
 		return true
 	}
-	n, ok := originOf(origin)
+	n, ok := origin(got)
 	return ok && slices.Contains(f.Settings.Origins, n)
 }
 
@@ -304,7 +305,7 @@ func (s *service) submit(ctx context.Context, in *Submission) (*Receipt, error) 
 	if err != nil {
 		return nil, err
 	}
-	if !answers(*f, c.Origin) {
+	if !servesOrigin(*f, c.Origin) {
 		return nil, zip.Errorf(http.StatusForbidden, "form: this form does not answer submissions from this origin")
 	}
 
