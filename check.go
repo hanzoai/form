@@ -183,6 +183,23 @@ func checkForm(f Form, st Settings, held *Form) (Form, []string) {
 	if o.Mode != "one" && o.Mode != "all" {
 		bad("settings.mode is one or all")
 	}
+	if len(o.Origins) > maxOrigins {
+		bad("settings.origins lists at most %d origins", maxOrigins)
+	}
+	listed := map[string]bool{}
+	var origins []string
+	for _, v := range o.Origins {
+		n, ok := origin(v)
+		if !ok {
+			bad("settings.origins %q is an origin: http or https, a host and an optional port, no path", clip(v, 64))
+			continue
+		}
+		if !listed[n] {
+			listed[n] = true
+			origins = append(origins, n)
+		}
+	}
+	o.Origins = origins
 
 	if f.Theme = strings.TrimSpace(f.Theme); f.Theme != "" && !recordID(f.Theme) {
 		bad("theme is a theme's id")
@@ -384,6 +401,8 @@ func checkSinks(s Sinks, f *Form) (Sinks, []string) {
 			{"email", &c.Email, []string{Email}},
 			{"name", &c.Name, []string{ShortText}},
 			{"company", &c.Company, []string{ShortText}},
+			{"phone", &c.Phone, []string{Phone}},
+			{"consent", &c.Consent, []string{YesNo}},
 		} {
 			*m.ref = strings.TrimSpace(*m.ref)
 			if *m.ref == "" {
@@ -400,6 +419,16 @@ func checkSinks(s Sinks, f *Form) (Sinks, []string) {
 		var ok bool
 		if c.List, ok = line(c.List, 100); !ok {
 			p = append(p, "sinks.crm.list is one line of at most 100 characters")
+		}
+		if c.Intake {
+			switch {
+			case f == nil:
+				p = append(p, "sinks.crm.intake is a form's own: the platform's defaults name no form")
+			case f.Settings.Identity == Verified:
+				p = append(p, "sinks.crm.intake files a typed address, which a verified form does not take")
+			case c.Phone == "" && !slices.ContainsFunc(f.Fields, func(x Field) bool { return x.Type == Email }):
+				p = append(p, "sinks.crm.intake needs an email field or a sinks.crm.phone field to know the person by")
+			}
 		}
 	}
 	if fw := s.Forward; fw != nil {
@@ -448,4 +477,18 @@ func checkTheme(t Theme) (Theme, []string) {
 		}
 	}
 	return t, p
+}
+
+// maxOrigins bounds the origins a form lists.
+const maxOrigins = 20
+
+// origin is v as the Origin header spells it: lowercase scheme://host[:port],
+// http or https, no userinfo, path, query or fragment.
+func origin(v string) (string, bool) {
+	u, err := url.Parse(strings.TrimSpace(v))
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" || u.User != nil ||
+		(u.Path != "" && u.Path != "/") || u.RawQuery != "" || u.Fragment != "" || u.Opaque != "" {
+		return "", false
+	}
+	return strings.ToLower(u.Scheme + "://" + u.Host), true
 }

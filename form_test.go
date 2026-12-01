@@ -120,7 +120,7 @@ func mount(t *testing.T, edit ...func(*Deps)) *rig {
 	host := zip.New(zip.Config{BodyLimit: 16 << 20})
 	host.Use(zip.H(func(c *zip.Ctx) error {
 		who := Caller{Org: c.Header("X-Test-Org"), Admin: c.Header("X-Test-Admin") == "true", Subject: c.Header("X-Test-Subject"), Email: c.Header("X-Test-Email")}
-		cl := Client{IP: c.Header("X-Test-IP"), OptedOut: c.Header("Sec-GPC") == "1"}
+		cl := Client{IP: c.Header("X-Test-IP"), OptedOut: c.Header("Sec-GPC") == "1", Origin: c.Header("X-Test-Origin")}
 		c.SetContext(context.WithValue(context.WithValue(c.Context(), callerKey{}, who), clientKey{}, cl))
 		return c.Next()
 	}))

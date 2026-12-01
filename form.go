@@ -56,6 +56,10 @@ type Client struct {
 	// OptedOut is a browser that sent Sec-GPC or DNT: nothing about it is stated
 	// on the event stream.
 	OptedOut bool
+	// Origin is the Origin header the request carried, as the browser sent it;
+	// empty when it carried none. It is read only where a form lists the origins
+	// it answers (Options.Origins).
+	Origin string
 }
 
 // Event is one occurrence the service states on the host's event stream.
@@ -114,6 +118,19 @@ type Filing struct {
 	// filing is a claim: marked so on the timeline, on the person only when the
 	// CRM already holds them and without changing them, and never on a list.
 	Verified bool
+	// Phone is the answer to the field sinks.crm.phone names, as typed; empty
+	// when none is named or it is unanswered.
+	Phone string
+	// Consent is the answer to the field sinks.crm.consent names, exactly as the
+	// respondent gave it (the field's question and its Yes or No); nil when the
+	// form names no such field or the respondent left it unanswered. Nothing is
+	// ever filled in for them.
+	Consent *QA
+	// Intake is sinks.crm.intake: the host files this response on arrival as a
+	// person (created, or matched by address or phone without overwriting what it
+	// holds) and an opportunity linked to them, even when the address is only a
+	// claim. The Ref keys both, so a retry or a duplicate delivery files once.
+	Intake bool
 }
 
 // Confirmation asks the double opt-in for an address a response only claimed:
