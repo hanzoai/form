@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hanzoai/form"
+	"hanzo.ai/form"
 )
 
 // The commerce kinds a form's records are, in the order they are imported.

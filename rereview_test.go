@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 // empties is a JSON array of about n bytes of empty answers, opened by prefix.

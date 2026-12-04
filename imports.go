@@ -6,7 +6,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 // ImportIn is a batch of responses made elsewhere, for one form.
