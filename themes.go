@@ -7,7 +7,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 // ThemeRef names one theme of the caller's org.

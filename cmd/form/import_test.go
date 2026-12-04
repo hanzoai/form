@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hanzoai/form"
+	"hanzo.ai/form"
 )
 
 const token = "tok-never-printed"

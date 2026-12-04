@@ -30,10 +30,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
-//go:generate go run github.com/zap-proto/zip/cmd/zipdoc
+//go:generate go run zap-proto.io/zip/cmd/zipdoc
 
 // Caller is who an org-scoped request is, as the host's identity boundary
 // attested it.

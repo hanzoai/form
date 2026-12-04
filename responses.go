@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 // ResponsesIn asks for a page of a form's responses.

@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 // A body past the ceiling is refused before one of its answers is allocated.

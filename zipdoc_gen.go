@@ -5,37 +5,37 @@ package form
 import (
 	"encoding/json"
 
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 func init() {
-	zip.Describe("github.com/hanzoai/form DELETE /v1/form/forms/:id", zip.Doc{
+	zip.Describe("hanzo.ai/form DELETE /v1/form/forms/:id", zip.Doc{
 		Description: "Deletes a form with every response, webhook and delivery it has, and the\nwebhooks' signing secrets. An org admin only.",
 		Fields: map[string]string{
 			"FormRef.id": "ID is the form's id or its slug, from the path.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form DELETE /v1/form/forms/:id/responses/:response", zip.Doc{
+	zip.Describe("hanzo.ai/form DELETE /v1/form/forms/:id/responses/:response", zip.Doc{
 		Description: "Deletes one response of a form, and its webhook deliveries. What the sinks\nalready hold (the CRM's timeline, a webhook's receiver) is theirs. An org admin\nonly.",
 		Fields: map[string]string{
 			"ResponseRef.id":       "ID is the form's id or slug, from the path.",
 			"ResponseRef.response": "Response is the response's id, from the path.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form DELETE /v1/form/forms/:id/webhooks/:webhook", zip.Doc{
+	zip.Describe("hanzo.ai/form DELETE /v1/form/forms/:id/webhooks/:webhook", zip.Doc{
 		Description: "Deletes a webhook, its deliveries and its secret. An org admin only.",
 		Fields: map[string]string{
 			"WebhookRef.id":      "ID is the form's id or slug, from the path.",
 			"WebhookRef.webhook": "Webhook is the webhook's id, from the path.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form DELETE /v1/form/themes/:id", zip.Doc{
+	zip.Describe("hanzo.ai/form DELETE /v1/form/themes/:id", zip.Doc{
 		Description: "Deletes a theme. A form drawn in it is refused (409) until it names another,\nso no form is left naming a theme that is gone. An org admin only.",
 		Fields: map[string]string{
 			"ThemeRef.id": "ID is the theme's id, from the path.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/forms", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/forms", zip.Doc{
 		Description: "Lists the caller org's forms, newest first, a page at a time; search keeps\nthe forms whose title holds it and tag the ones carrying it. An org admin only.",
 		Fields: map[string]string{
 			"CRM.company":            "Company is the ref of the field whose answer is the person's company.",
@@ -102,7 +102,7 @@ func init() {
 			"Welcome.subject":        "Subject is the mail's subject. At most 200 characters.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/forms/:id", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/forms/:id", zip.Doc{
 		Description: "Reads one form of the caller's org, by its id or its slug. An org admin only.",
 		Fields: map[string]string{
 			"CRM.company":            "Company is the ref of the field whose answer is the person's company.",
@@ -162,7 +162,7 @@ func init() {
 			"Welcome.subject":        "Subject is the mail's subject. At most 200 characters.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/forms/:id/export", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/forms/:id/export", zip.Doc{
 		Description: "Exports a form's responses as JSON or CSV, a page of up to 5000 at a time\nunder the same filter a listing takes; next is the page to ask for after it,\n0 at the end. The CSV has one column per field (its title), then each hidden\nvalue, the respondent's address and kind, and when the response was landed on\nand submitted. An org admin only.",
 		Fields: map[string]string{
 			"Answer.field":                      "Field is the ref of the field answered.",
@@ -210,7 +210,7 @@ func init() {
 			"ResponsesIn.until":                 "Until keeps the responses made before it, RFC 3339.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/forms/:id/responses", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/forms/:id/responses", zip.Doc{
 		Description: "Lists a form's responses, newest first, a page at a time: since and until\nbound when they were made, completed keeps the finished or the open ones, query\nkeeps the ones whose answers hold it, and included_response_ids and\nexcluded_response_ids keep or drop named ones. An org admin only.",
 		Fields: map[string]string{
 			"Answer.field":                      "Field is the ref of the field answered.",
@@ -255,7 +255,7 @@ func init() {
 			"ResponsesIn.until":                 "Until keeps the responses made before it, RFC 3339.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/forms/:id/responses/:response", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/forms/:id/responses/:response", zip.Doc{
 		Description: "Reads one response of a form. An org admin only.",
 		Fields: map[string]string{
 			"Answer.field":          "Field is the ref of the field answered.",
@@ -287,7 +287,7 @@ func init() {
 			"ResponseRef.response":  "Response is the response's id, from the path.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/forms/:id/summary", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/forms/:id/summary", zip.Doc{
 		Description: "Sums up a form's responses: how many were begun and completed, and for each\nfield how many answered it, the distribution of what was said (choices,\npoints, yes and no), the mean, least and most of a number, and how many open\nresponses stopped in front of it. since and until narrow it to when the\nresponses were made. At most the newest 50000 are read, and truncated says so.\nAn org admin only.",
 		Fields: map[string]string{
 			"FieldSummary.answered":     "Answered is how many responses answer it.",
@@ -307,7 +307,7 @@ func init() {
 			"SummaryIn.until":           "Until keeps the responses made before it, RFC 3339.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/forms/:id/webhooks", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/forms/:id/webhooks", zip.Doc{
 		Description: "Lists a form's webhooks. Secrets are never read back. An org admin only.",
 		Fields: map[string]string{
 			"FormRef.id":      "ID is the form's id or its slug, from the path.",
@@ -321,7 +321,7 @@ func init() {
 			"Webhook.url":     "URL is the https address posted to.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/forms/:id/webhooks/:webhook", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/forms/:id/webhooks/:webhook", zip.Doc{
 		Description: "Reads one webhook of a form. Its secret is never read back. An org admin only.",
 		Fields: map[string]string{
 			"Webhook.created":    "Created is when the webhook was made, RFC 3339.",
@@ -336,7 +336,7 @@ func init() {
 			"WebhookRef.webhook": "Webhook is the webhook's id, from the path.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/forms/:id/webhooks/:webhook/deliveries", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/forms/:id/webhooks/:webhook/deliveries", zip.Doc{
 		Description: "Lists a webhook's deliveries, newest first: each response posted, how many\nattempts it took, the last status the address answered and why it failed. An\norg admin only.",
 		Fields: map[string]string{
 			"DeliveriesIn.id":      "ID is the form's id or slug, from the path.",
@@ -354,7 +354,7 @@ func init() {
 			"Delivery.webhook":     "Webhook is the webhook's id.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/public/:id", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/public/:id", zip.Doc{
 		Description: "Reads a published form as its page draws it: the questions, the screens, the\nhidden values it takes, how it is answered and its theme. Nothing about where\nits responses go. No credential is needed; a form that is private, deleted or\nnever was is a 404.",
 		Fields: map[string]string{
 			"Choice.id":              "ID is the choice's id, assigned when empty.",
@@ -401,7 +401,7 @@ func init() {
 			"Validations.min_value":  "MinValue is the least a number answer may be.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/themes", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/themes", zip.Doc{
 		Description: "Lists the caller org's themes by name. An org admin only.",
 		Fields: map[string]string{
 			"Theme.background": "Background is an https address of an image drawn behind the form. Optional.",
@@ -414,7 +414,7 @@ func init() {
 			"ThemeList.items":  "Items are the themes, by name.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form GET /v1/form/themes/:id", zip.Doc{
+	zip.Describe("hanzo.ai/form GET /v1/form/themes/:id", zip.Doc{
 		Description: "Reads one theme of the caller's org. An org admin only.",
 		Fields: map[string]string{
 			"Theme.background": "Background is an https address of an image drawn behind the form. Optional.",
@@ -427,7 +427,7 @@ func init() {
 			"ThemeRef.id":      "ID is the theme's id, from the path.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form PATCH /v1/form/forms/:id", zip.Doc{
+	zip.Describe("hanzo.ai/form PATCH /v1/form/forms/:id", zip.Doc{
 		Description: "Changes the parts of a form the body names and keeps the rest, then answers it\nas stored. The whole form is checked as it will be, exactly as a replace is.\nAn org admin only.",
 		Fields: map[string]string{
 			"CRM.company":            "Company is the ref of the field whose answer is the person's company.",
@@ -487,7 +487,7 @@ func init() {
 			"Welcome.subject":        "Subject is the mail's subject. At most 200 characters.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form POST /v1/form/forms", zip.Doc{
+	zip.Describe("hanzo.ai/form POST /v1/form/forms", zip.Doc{
 		Description: "Makes a form in the caller's org and answers it as stored, its fields' ids\nassigned and its defaults filled: kind form, visibility public, language en,\none question at a time, and the platform's default sinks when it names none.\n\nA slug, when given, is the form's id for good: a second form with the same\nslug is refused (409). Every problem with the form is named at once (400). An\norg admin only.",
 		Fields: map[string]string{
 			"CRM.company":            "Company is the ref of the field whose answer is the person's company.",
@@ -547,7 +547,7 @@ func init() {
 		},
 		Example: json.RawMessage(`{"slug":"video-feedback","title":"How was the video?","fields":[{"ref":"rating","type":"rating","title":"Rate the video","required":true},{"ref":"comment","type":"long_text","title":"Anything to tell us?"}],"hidden":["video"]}`),
 	})
-	zip.Describe("github.com/hanzoai/form POST /v1/form/forms/:id/import", zip.Doc{
+	zip.Describe("hanzo.ai/form POST /v1/form/forms/:id/import", zip.Doc{
 		Description: "Brings responses made elsewhere into a form, keeping when each was made, a\nbatch of at most 500 at a time. Each is keyed by its external id (on a\nsubscribe form, by its address), so a batch sent again, or an import resumed\nfrom any point, makes nothing twice. Each answer is read against its field as\na submission's is; a required field may be unanswered. With file, each new\nresponse is also filed in the CRM at the time it was made; nothing is mailed\nand no webhook is told. An org admin only.",
 		Fields: map[string]string{
 			"Answer.field":       "Field is the ref of the field answered.",
@@ -567,7 +567,7 @@ func init() {
 		},
 		Example: json.RawMessage(`{"responses":[{"external":"sub_4XkQ","at":"2017-03-04T12:00:00Z","email":"ada@example.com","source":"commerce"}],"file":true}`),
 	})
-	zip.Describe("github.com/hanzoai/form POST /v1/form/forms/:id/responses/:response/file", zip.Doc{
+	zip.Describe("hanzo.ai/form POST /v1/form/forms/:id/responses/:response/file", zip.Doc{
 		Description: "Files a completed response on the CRM's timeline now, and answers the response\nwith whether it is filed and, when it is not, why. A filing that failed after\nits submission is retried on a schedule; one a restart abandoned waits here.\nFiling twice is one timeline entry. 409 for an open response, or a form that\nfiles nowhere. An org admin only.",
 		Fields: map[string]string{
 			"Answer.field":          "Field is the ref of the field answered.",
@@ -599,7 +599,7 @@ func init() {
 			"ResponseRef.response":  "Response is the response's id, from the path.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form POST /v1/form/forms/:id/webhooks", zip.Doc{
+	zip.Describe("hanzo.ai/form POST /v1/form/forms/:id/webhooks", zip.Doc{
 		Description: "Adds a webhook to a form: every completed response is posted to its https\naddress as JSON, signed with Hanzo-Signature: t=<unix seconds>,sha256=<base64\nof HMAC-SHA256(secret, \"<seconds>.\" + body)>; a receiver refuses a timestamp\nolder than five minutes and an event_id it has seen. The secret is the one\ngiven (16 to 256 characters) or one minted, kept in KMS and answered here\nonce. A form has at\nmost the platform's number of webhooks. An org admin only.",
 		Fields: map[string]string{
 			"Webhook.created":   "Created is when the webhook was made, RFC 3339.",
@@ -620,7 +620,7 @@ func init() {
 		},
 		Example: json.RawMessage(`{"tag":"sales","url":"https://hooks.example.com/forms"}`),
 	})
-	zip.Describe("github.com/hanzoai/form POST /v1/form/forms/:id/webhooks/:webhook/deliveries/:delivery/retry", zip.Doc{
+	zip.Describe("hanzo.ai/form POST /v1/form/forms/:id/webhooks/:webhook/deliveries/:delivery/retry", zip.Doc{
 		Description: "Posts a delivery's response to its webhook again, now, and answers how it\nwent. A delivery that failed, or was waiting on a retry when the service\nrestarted, is sent this way. An org admin only.",
 		Fields: map[string]string{
 			"Delivery.attempts":    "Attempts is how many posts were made.",
@@ -638,7 +638,7 @@ func init() {
 			"DeliveryRef.webhook":  "Webhook is the webhook's id, from the path.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form POST /v1/form/public/:id/responses", zip.Doc{
+	zip.Describe("hanzo.ai/form POST /v1/form/public/:id/responses", zip.Doc{
 		Description: "Answers a published form. No credential is needed.\n\nThe answers are read against the form's own fields: each names a field (by\nref) once and carries the one value its type takes, inside its bounds; a\ncompleted submission answers every required field. Hidden values are the\nnames the form declares. The response is from the signed-in person when there\nis one (their account, from their token, never from the body), else from the\nemail field's answer, else from the page's visitor id.\n\nIdempotent by token: the same token is the same response, so a submission\nsent twice files one. With completed false the answers so far are saved and\nthe response stays open; a completed response is final and a later submission\nunder its token is answered with it unchanged. A subscribe form's response is\nkeyed by its address instead: one address is one subscriber.\n\nA completed response goes to the form's sinks: the event stream, the CRM, the\nforwarding address, the welcome mail and the webhooks.\n\n429 past the platform's rate for one address, 413 past its body bound, 400\nfor a body that does not decode, a field no person fills, or any problem with\nthe answers (every one named), 404 for a form that is not published.",
 		Fields: map[string]string{
 			"Answer.field":         "Field is the ref of the field answered.",
@@ -663,7 +663,7 @@ func init() {
 		},
 		Example: json.RawMessage(`{"token":"r_9f1c2a7b","answers":[{"field":"rating","number":5},{"field":"comment","text":"Loved it"}],"hidden":{"video":"7mVTEAHHjPc"},"landed_at":"2026-11-02T08:34:10Z","visitor":"v_k3j2h1","path":"/beta"}`),
 	})
-	zip.Describe("github.com/hanzoai/form POST /v1/form/themes", zip.Doc{
+	zip.Describe("hanzo.ai/form POST /v1/form/themes", zip.Doc{
 		Description: "Makes a theme in the caller's org: a name, four colours (#rrggbb), a font\nfamily and an https background image, each optional but the name. An org\nadmin only.",
 		Fields: map[string]string{
 			"Theme.background": "Background is an https address of an image drawn behind the form. Optional.",
@@ -676,7 +676,7 @@ func init() {
 		},
 		Example: json.RawMessage(`{"name":"Hanzo dark","colors":{"question":"#ffffff","answer":"#f59e0b","button":"#ff6a00","background":"#0a0b0e"},"font":"Inter"}`),
 	})
-	zip.Describe("github.com/hanzoai/form PUT /v1/form/forms/:id", zip.Doc{
+	zip.Describe("hanzo.ai/form PUT /v1/form/forms/:id", zip.Doc{
 		Description: "Replaces a form whole and answers it as stored. Named by a slug no form has\nyet, it makes the form under that slug, so a definition written twice is one\nform: the way a seed states a form. A field sent with its id keeps it; a type\nthe platform no longer offers stays answerable where the form already asks\nit, and is refused where it is new. An org admin only.",
 		Fields: map[string]string{
 			"CRM.company":            "Company is the ref of the field whose answer is the person's company.",
@@ -735,7 +735,7 @@ func init() {
 			"Welcome.subject":        "Subject is the mail's subject. At most 200 characters.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form PUT /v1/form/forms/:id/webhooks/:webhook", zip.Doc{
+	zip.Describe("hanzo.ai/form PUT /v1/form/forms/:id/webhooks/:webhook", zip.Doc{
 		Description: "Replaces a webhook's tag, address and whether it is enabled. A secret given is\nkept in place of the one held, rotate mints a new one, and either is answered\nonce; otherwise the secret held stays. An org admin only.",
 		Fields: map[string]string{
 			"Webhook.created":   "Created is when the webhook was made, RFC 3339.",
@@ -755,7 +755,7 @@ func init() {
 			"WebhookIn.webhook": "Webhook is the webhook's id, from the path of a replace.",
 		},
 	})
-	zip.Describe("github.com/hanzoai/form PUT /v1/form/themes/:id", zip.Doc{
+	zip.Describe("hanzo.ai/form PUT /v1/form/themes/:id", zip.Doc{
 		Description: "Replaces a theme whole; every form drawn in it is drawn in the new one. An\norg admin only.",
 		Fields: map[string]string{
 			"Theme.background": "Background is an https address of an image drawn behind the form. Optional.",
